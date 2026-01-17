@@ -1,0 +1,141 @@
+import React, { useState } from 'react';
+import './index.css'; // 引入Tailwind样式
+
+// 模拟博客文章数据
+const initialPosts = [
+  {
+    id: 1,
+    title: "如何使用 React 和 Tailwind 构建现代化网页",
+    excerpt: "在这篇文章中，我们将探讨如何利用 React 的组件化能力和 Tailwind CSS 的实用类来快速搭建响应式界面...",
+    date: "2025-11-27",
+    category: "技术",
+    author: "Liu",
+    readTime: "5 min read"
+  },
+  {
+    id: 2,
+    title: "我的 macOS 开发环境配置指南",
+    excerpt: "配置一个高效的开发环境是每位程序员的必经之路。本文分享我在 Mac mini 上常用的终端工具和插件...",
+    date: "2025-11-26",
+    category: "工具",
+    author: "Liu",
+    readTime: "8 min read"
+  },
+  {
+    id: 3,
+    title: "Vite 5.0 带来的性能提升",
+    excerpt: "为什么 Vite 会成为前端构建工具的首选？它的热更新机制到底有多快？让我们深入了解其背后的原理...",
+    date: "2025-11-25",
+    category: "前端",
+    author: "Liu",
+    readTime: "4 min read"
+  }
+];
+
+const App = () => {
+  const [posts] = useState(initialPosts);
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900 font-sans">
+      {/* 导航栏 */}
+      <nav className="bg-white shadow-sm sticky top-0 z-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between h-16 items-center">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold">L</span>
+              </div>
+              <span className="text-xl font-bold tracking-tight">MyBlog</span>
+            </div>
+            <div className="hidden md:flex space-x-8 text-sm font-medium">
+              <a href="#" className="text-blue-600">首页</a>
+              <a href="#" className="hover:text-blue-600 transition">文章</a>
+              <a href="#" className="hover:text-blue-600 transition">关于</a>
+              <a href="#" className="hover:text-blue-600 transition">联系</a>
+            </div>
+            <button className="bg-blue-600 text-white px-4 py-2 rounded-full text-sm hover:bg-blue-700 transition">
+              订阅
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* 主体内容 */}
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          
+          {/* 文章列表 */}
+          <div className="lg:col-span-2 space-y-10">
+            <h2 className="text-3xl font-extrabold text-gray-900 mb-8">最新文章</h2>
+            
+            {posts.map(post => (
+              <article key={post.id} className="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                <div className="flex items-center space-x-2 text-sm text-blue-600 mb-3">
+                  <span className="bg-blue-50 px-2 py-1 rounded-md font-semibold tracking-wide uppercase text-[10px]">
+                    {post.category}
+                  </span>
+                  <span className="text-gray-400">•</span>
+                  <span className="text-gray-500">{post.date}</span>
+                </div>
+                <h3 className="text-2xl font-bold group-hover:text-blue-600 transition mb-3 cursor-pointer">
+                  {post.title}
+                </h3>
+                <p className="text-gray-600 leading-relaxed mb-4">
+                  {post.excerpt}
+                </p>
+                <div className="flex items-center justify-between text-sm">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-6 h-6 bg-gray-200 rounded-full"></div>
+                    <span className="font-medium text-gray-700">{post.author}</span>
+                  </div>
+                  <span className="text-gray-400 italic">{post.readTime}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* 侧边栏 */}
+          <div className="space-y-8">
+            {/* 个人卡片 */}
+            <div className="bg-blue-600 rounded-2xl p-6 text-white shadow-lg">
+              <h3 className="text-xl font-bold mb-2">关于作者</h3>
+              <p className="text-blue-100 text-sm leading-relaxed mb-4">
+                欢迎来到我的技术博客！我是一名热衷于 React 和现代化 Web 技术的开发者。
+              </p>
+              <div className="flex space-x-4">
+                <button className="text-sm bg-white/20 hover:bg-white/30 px-3 py-1 rounded-md transition">
+                  Github
+                </button>
+                <button className="text-sm bg-white/20 hover:bg-white/30 px-3 py-1 rounded-md transition">
+                  Twitter
+                </button>
+              </div>
+            </div>
+
+            {/* 热门话题 */}
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+              <h3 className="text-lg font-bold mb-4">热门话题</h3>
+              <div className="flex flex-wrap gap-2">
+                {['React', 'Tailwind', 'JavaScript', 'Next.js', 'Vite', 'TypeScript'].map(tag => (
+                  <span key={tag} className="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full hover:bg-blue-50 hover:text-blue-600 cursor-pointer transition">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+      {/* 页脚 */}
+      <footer className="bg-white border-t border-gray-200 mt-20">
+        <div className="max-w-6xl mx-auto px-4 py-8 text-center text-gray-500 text-sm">
+          © 2025 MyBlog. Built with React & Tailwind CSS.
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
